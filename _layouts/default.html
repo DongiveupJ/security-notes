@@ -33,13 +33,17 @@
     .page-content code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;word-break:break-word}.page-content :not(pre)>code{background:var(--ash);color:var(--ink);border-radius:4px;padding:2px 6px}.page-content pre{background:var(--ash);padding:20px 24px;border-radius:4px;overflow-x:auto;max-width:100%;margin:0 0 24px;font-size:14px;line-height:1.7;word-break:normal;overflow-wrap:normal}.page-content pre code{font-size:1em;word-break:normal}.highlight .k,.highlight .kd,.highlight .kn,.highlight .kc,.highlight .kr,.highlight .kt,.highlight .ow,.highlight .nb{color:var(--link)}.highlight .s,.highlight .s1,.highlight .s2,.highlight .sd,.highlight .se,.highlight .si,.highlight .sb{color:var(--ok)}.highlight .c,.highlight .c1,.highlight .cm,.highlight .ch,.highlight .cs,.highlight .cp{color:var(--muted);font-style:italic}.highlight .m,.highlight .mi,.highlight .mf,.highlight .mh{color:var(--warn)}.highlight .nf,.highlight .nc{color:var(--ink);font-weight:600}.page-content img{max-width:100%;height:auto}
     .page-content table{display:block;overflow-x:auto;max-width:100%;border-collapse:collapse;margin:0 0 24px;font-size:15px}.page-content th,.page-content td{border-bottom:1px solid var(--line);padding:10px 16px;text-align:left;overflow-wrap:normal;min-width:8em}.page-content th{color:var(--ink);font-weight:600;border-bottom-color:var(--line-strong)}.page-content td code,.page-content th code{white-space:nowrap}
     .site-footer{margin-top:96px;background:var(--graphite);color:#fff}.footer-inner{max-width:1200px;margin:auto;padding:28px 32px;display:flex;align-items:center;gap:20px;font-size:13px;color:var(--mist)}.footer-brand{display:flex;align-items:center;gap:10px;color:#fff;font-family:var(--display);font-size:15px;font-weight:600;padding-right:20px;border-right:1px solid rgba(255,255,255,.2)}.footer-inner .emblem{--emblem-fill:var(--graphite)}.footer-end{margin-left:auto;display:flex;gap:16px}.site-footer a{color:var(--mist)}.site-footer a:hover{color:#fff}
+    .toc-sidebar{display:none}
+    @media(min-width:1240px){.is-post .header-inner,.is-post .shell{max-width:1360px}.is-post .shell{grid-template-columns:200px minmax(0,720px) 240px;gap:48px}.toc-sidebar{display:block;padding-top:64px}.toc-sidebar[hidden]{display:none!important}}
+    .toc{position:sticky;top:80px;max-height:calc(100vh - 104px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}.toc-title{margin:0 0 8px;padding:0 12px;color:var(--muted);font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.02em}.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}.toc li{margin:0}.toc a{display:block;margin-left:-1px;padding:5px 12px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;font-size:14px;line-height:1.5;transition:none}.toc a:hover{color:var(--ink);background:var(--ash)}.toc a[data-depth="1"]{padding-left:24px;font-size:13.5px}.toc a[data-depth="2"]{padding-left:36px;font-size:13px}.toc a[aria-current]{color:var(--link);border-left-color:var(--blue);font-weight:500}
+    .page-content :is(h2,h3,h4)[id]{scroll-margin-top:80px}
     @media(max-width:960px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.sidebar{padding-top:16px;margin:0 -32px;border-bottom:1px solid var(--line)}.side-nav{position:static;flex-direction:row;overflow-x:auto;padding:0 32px 12px;gap:4px;scrollbar-width:none}.side-nav::-webkit-scrollbar{display:none}.side-nav a{flex-shrink:0;min-height:44px;white-space:nowrap;gap:8px}.side-nav a:first-child{margin-bottom:0}.hero{grid-template-columns:minmax(0,1fr) minmax(0,320px)}}
     @media(max-width:479px){.header-inner{flex-wrap:wrap}.js .menu-toggle{display:inline-flex;align-items:center}.site-nav{flex-wrap:wrap;padding-bottom:8px}.js .site-nav{display:none;position:absolute;top:56px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;flex-wrap:nowrap;padding:8px 16px 24px;border-bottom:1px solid var(--line)}.js .site-nav.open{display:flex}.js .site-nav a{padding:14px 12px;font-size:16px}}
     @media(max-width:720px){.header-inner,.shell{padding-left:16px;padding-right:16px}.sidebar{margin:0 -16px}.side-nav{padding:0 16px 12px}.hero{padding:32px 0 32px;grid-template-columns:1fr;gap:8px}.hero-art{order:0;margin:0 -16px}.hero h1{font-size:36px}.hero p{font-size:16px}.records{padding-top:24px}.record-rule{grid-template-columns:1fr;gap:8px}.entry{grid-template-columns:44px minmax(0,1fr);gap:16px;padding:24px 0}.entry-icon{width:44px;height:44px}.entry-icon .icon{width:22px;height:22px}.entry-meta{gap:4px 12px}.read-link{margin-left:0}.entry h3{font-size:20px}.excerpt{font-size:15px}.empty{padding:28px 20px}.page-content{padding-top:40px;font-size:16.5px}.page-content h1{font-size:30px}.page-content h2{font-size:22px;margin-top:44px}.site-footer{margin-top:64px}.footer-inner{padding:24px 16px;flex-direction:column;align-items:flex-start;gap:8px}.footer-brand{border-right:0;padding-right:0}.footer-end{margin-left:0;flex-wrap:wrap}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
   </style>
 </head>
-<body>
+<body{% if page.layout == 'post' %} class="is-post"{% endif %}>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <header class="site-header">
     <div class="header-inner">
@@ -68,6 +72,14 @@
     <main class="main" id="main">
       {% if page.is_home %}{{ content }}{% else %}<div class="page-content">{{ content }}</div>{% endif %}
     </main>
+    {% if page.layout == 'post' %}
+    <aside class="toc-sidebar" hidden>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 class="toc-title" id="toc-title">바로가기</h2>
+        <ol></ol>
+      </nav>
+    </aside>
+    {% endif %}
   </div>
   <footer class="site-footer"><div class="footer-inner"><span class="footer-brand">{% include emblem.html px=22 %}Junseo’s Security Notes</span><span>이해한 만큼, 기록으로 남기기.</span><span class="footer-end"><span>© {{ 'now' | date: '%Y' }} {{ site.author }}</span><a href="https://pages.github.com/">Built with GitHub Pages</a></span></div></footer>
   <script>
@@ -150,6 +162,47 @@
       }
       window.addEventListener('hashchange', showCategory);
       showCategory();
+    })();
+  </script>
+  {% endif %}
+  {% if page.layout == 'post' %}
+  <script>
+    (() => {
+      const aside = document.querySelector('.toc-sidebar');
+      const list = aside?.querySelector('ol');
+      const headings = Array.from(document.querySelectorAll('.page-content article > :is(h2,h3,h4)[id]'));
+      if (!list || headings.length < 2) return;
+      const levels = [...new Set(headings.map(h => +h.tagName[1]))].sort();
+      const links = headings.map(h => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = '#' + encodeURIComponent(h.id);
+        a.textContent = h.textContent.trim();
+        a.dataset.depth = Math.min(levels.indexOf(+h.tagName[1]), 2);
+        li.append(a);
+        list.append(li);
+        return a;
+      });
+      aside.hidden = false;
+      const nav = aside.querySelector('.toc');
+      let active = -1, ticking = false;
+      function update() {
+        ticking = false;
+        let index = -1;
+        headings.forEach((h, i) => { if (h.getBoundingClientRect().top <= 96) index = i; });
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) index = headings.length - 1;
+        if (index === active) return;
+        links[active]?.removeAttribute('aria-current');
+        active = index;
+        const link = links[active];
+        if (!link) return;
+        link.setAttribute('aria-current', 'location');
+        const top = link.offsetTop - nav.offsetTop, bottom = top + link.offsetHeight;
+        if (top < nav.scrollTop || bottom > nav.scrollTop + nav.clientHeight) nav.scrollTop = top - nav.clientHeight / 2;
+      }
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      addEventListener('resize', update);
+      update();
     })();
   </script>
   {% endif %}
