@@ -172,7 +172,8 @@
           break;
 
         case 'whoami':
-          printLine('김준서 · 인하대학교 컴퓨터공학과 (Security for AI / AI Security)', 'o');
+          printLine('김준서 · 인하대학교 컴퓨터공학과', 'o');
+          printLine('HSPACE Knights Frontier 3기', 'o');
           break;
 
         case 'interests':

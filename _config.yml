@@ -10,11 +10,11 @@ permalink: /:year/:month/:day/:title/
 author: 김준서
 github_username: DongiveupJ
 giscus:
-  enabled: false
+  enabled: true
   repo: DongiveupJ/security-notes
-  repo_id: ""
+  repo_id: "R_kgDOVdqH1A"
   category: General
-  category_id: ""
+  category_id: "DIC_kwDOVdqH1M4DNsFy"
   mapping: pathname
   theme: light
 category_index:
