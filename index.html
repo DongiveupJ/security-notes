@@ -5,20 +5,21 @@ is_home: true
 ---
 <div id="home-intro">
   <section class="hero" aria-label="블로그 소개">
-    <div class="hero-term" role="img" aria-label="터미널 형식의 자기소개: 김준서, Knights Frontier 3기, 최근 기록 세 편">
+    <div class="hero-term" role="img" aria-label="터미널 형식의 자기소개: 김준서, 인하대학교 컴퓨터공학과, 이메일 kkkjs13@naver.com, 최근 기록 세 편">
       <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>junseo@security-notes: ~</span></div>
       <pre class="term-body" aria-hidden="true"><span class="p">$</span> whoami
-<span class="o">김준서 · Knights Frontier 3기</span>
-<span class="p">$</span> cat focus.txt
-<span class="o">AI 에이전트 보안 / 원데이 분석·재현 / 클라우드</span>
+<span class="o">김준서 · 인하대학교 컴퓨터공학과</span>
+<span class="p">$</span> cat contact
+<a class="o" href="mailto:kkkjs13@naver.com" tabindex="-1">kkkjs13@naver.com</a>
 <span class="p">$</span> ls -t notes/ | head -3
 {% for post in site.posts limit:3 %}<a class="o" href="{{ post.url | relative_url }}" tabindex="-1"><span class="d">{{ post.date | date: '%m.%d' }}</span> {{ post.slug | escape }}</a>
 {% endfor %}<span class="p">$</span> <span class="cursor"></span></pre>
     </div>
     <h1 class="sr-only">{{ site.title }}</h1>
     <div class="hero-photos">
-      <figure><img src="{{ '/assets/img/home-capstone.jpg' | relative_url }}" alt="2026-2학기 SW·AI 캡스톤디자인 성과발표회에서 RevoCheck 포스터 앞에 선 팀" width="1000" height="697"></figure>
-      <figure><img src="{{ '/assets/img/home-cafe.jpg' | relative_url }}" alt="카페에서 인형을 들고 있는 김준서" width="700" height="818"></figure>
+      <figure class="ph ph-team"><img src="{{ '/assets/img/home-capstone.jpg' | relative_url }}" alt="2026-2학기 SW·AI 캡스톤디자인 성과발표회에서 RevoCheck 포스터 앞에 선 김준서(오른쪽), 다른 팀원 얼굴은 가림" width="1000" height="697"></figure>
+      <figure class="ph ph-cafe"><img src="{{ '/assets/img/home-cafe.jpg' | relative_url }}" alt="카페에서 인형을 들고 있는 김준서" width="700" height="818"></figure>
+      <figure class="ph ph-id"><img src="{{ '/assets/img/home-portrait.jpg' | relative_url }}" alt="김준서 정장 사진" width="448" height="600"></figure>
     </div>
   </section>
 </div>
