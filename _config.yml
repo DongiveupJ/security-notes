@@ -9,6 +9,14 @@ highlighter: rouge
 permalink: /:year/:month/:day/:title/
 author: 김준서
 github_username: DongiveupJ
+giscus:
+  enabled: false
+  repo: DongiveupJ/security-notes
+  repo_id: ""
+  category: General
+  category_id: ""
+  mapping: pathname
+  theme: light
 category_index:
   - slug: development
     name: 개발

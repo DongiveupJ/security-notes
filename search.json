@@ -1,0 +1,20 @@
+---
+layout: null
+---
+[
+{% for post in site.posts %}
+  {% assign post_category = post.categories | first %}
+  {% assign category = site.category_index | where: 'slug', post_category | first %}
+  {
+    "title": {{ post.title | jsonify }},
+    "slug": {{ post.slug | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "date": {{ post.date | date: "%Y.%m.%d" | jsonify }},
+    "isoDate": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+    "category": {{ post_category | jsonify }},
+    "categoryName": {{ category.name | default: post_category | jsonify }},
+    "excerpt": {{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 220 | jsonify }},
+    "content": {{ post.content | strip_html | strip_newlines | truncate: 1500 | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]

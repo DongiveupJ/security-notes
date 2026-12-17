@@ -20,5 +20,26 @@ layout: default
       </ol>
       <div class="pager" hidden></div>
     </nav>
+    {% if site.giscus.enabled and site.giscus.repo_id != "" and site.giscus.category_id != "" %}
+    <section class="post-comments" aria-label="댓글">
+      <h2 class="post-comments-title">댓글 · 반응</h2>
+      <script src="https://giscus.app/client.js"
+        data-repo="{{ site.giscus.repo }}"
+        data-repo-id="{{ site.giscus.repo_id }}"
+        data-category="{{ site.giscus.category }}"
+        data-category-id="{{ site.giscus.category_id }}"
+        data-mapping="{{ site.giscus.mapping | default: 'pathname' }}"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="{{ site.giscus.theme | default: 'light' }}"
+        data-lang="ko"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+      </script>
+    </section>
+    {% endif %}
   </footer>
 </article>

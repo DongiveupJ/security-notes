@@ -32,6 +32,7 @@ is_home: true
 <section class="records" aria-labelledby="records-heading">
   <div class="section-heading"><h2 id="records-heading">전체 기록</h2><span class="count" id="record-count" aria-live="polite">{{ site.posts | size }}개의 기록</span></div>
   <p class="category-lead" id="category-description"></p>
+  <div class="activity-card" id="activity-heatmap" hidden></div>
   {% for post in site.posts %}
   {% assign post_category = post.categories | first %}
   {% assign category = site.category_index | where: 'slug', post_category | first %}
