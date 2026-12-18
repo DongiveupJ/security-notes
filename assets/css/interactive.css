@@ -631,3 +631,16 @@
     transition: none !important;
   }
 }
+
+/* 0. Home intro effects */
+.hero-title h1 .dw {
+  display: inline-block;
+  white-space: nowrap;
+}
+.hero-title h1 .dc {
+  display: inline-block;
+  text-align: center;
+}
+.hero-title h1 .dc.scr {
+  color: var(--mist);
+}

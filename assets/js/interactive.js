@@ -59,6 +59,182 @@
   }
 
   /* --------------------------------------------------------------------------
+   * 0. Home Intro Effects (title decode, terminal boot, photo tilt)
+   *    - Plays once per session; skipped entirely with prefers-reduced-motion.
+   *    - DOM is built with textContent / createTextNode only.
+   * ----------------------------------------------------------------------- */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const BOOT_KEY = 'jsn-intro-played';
+  const introAlreadyPlayed = (() => {
+    try { return sessionStorage.getItem(BOOT_KEY) === '1'; } catch (_) { return false; }
+  })();
+  function markIntroPlayed() {
+    try { sessionStorage.setItem(BOOT_KEY, '1'); } catch (_) { /* storage blocked */ }
+  }
+  const shouldPlayIntro = !reduceMotion && !introAlreadyPlayed;
+
+  function initTitleDecode() {
+    const h1 = document.querySelector('.hero-title h1');
+    if (!h1 || reduceMotion) return;
+    const finalText = h1.textContent.trim();
+    const glyphs = '#$%&@*!?/<>[]{}=+01';
+    h1.setAttribute('aria-label', finalText);
+    h1.textContent = '';
+    const chars = [];
+    finalText.split(' ').forEach((word, wi) => {
+      if (wi > 0) h1.append(document.createTextNode(' '));
+      const w = createEl('span', 'dw');
+      w.setAttribute('aria-hidden', 'true');
+      Array.from(word).forEach(ch => {
+        const c = createEl('span', 'dc', ch);
+        c.dataset.ch = ch;
+        w.append(c);
+        chars.push(c);
+      });
+      h1.append(w);
+    });
+
+    // Lock each glyph slot to its final width (in em) so scrambling never shifts layout.
+    function lockWidths() {
+      const fs = parseFloat(getComputedStyle(h1).fontSize) || 1;
+      chars.forEach(c => {
+        c.style.width = '';
+        c.style.width = `${c.getBoundingClientRect().width / fs}em`;
+      });
+    }
+
+    let running = false;
+    function play() {
+      if (running) return;
+      running = true;
+      const start = performance.now();
+      const timer = setInterval(() => {
+        const t = performance.now() - start;
+        let done = true;
+        chars.forEach((c, i) => {
+          if (t >= 220 + i * 48) {
+            if (c.classList.contains('scr')) {
+              c.textContent = c.dataset.ch;
+              c.classList.remove('scr');
+            }
+          } else {
+            done = false;
+            c.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+            c.classList.add('scr');
+          }
+        });
+        if (done) {
+          clearInterval(timer);
+          running = false;
+        }
+      }, 45);
+    }
+
+    const fontsReady = document.fonts?.ready ?? Promise.resolve();
+    Promise.race([fontsReady, new Promise(r => setTimeout(r, 1500))]).then(() => {
+      lockWidths();
+      if (shouldPlayIntro) play();
+      if (finePointer) h1.addEventListener('mouseenter', play);
+    });
+  }
+
+  function bootTerminal({ term, body, historyBox, inputRow, scrollBottom }) {
+    if (!shouldPlayIntro) return;
+    const nodes = Array.from(body.childNodes).filter(n => n !== historyBox && n !== inputRow);
+    if (!nodes.length) return;
+    // Reserve the final height so the hero layout does not jump while typing.
+    term.style.minHeight = `${term.offsetHeight}px`;
+    nodes.forEach(n => n.remove());
+    inputRow.hidden = true;
+
+    // Any pointer press on the terminal finishes the intro at once, so the
+    // input row is visible before the existing click handler focuses it.
+    let skip = false;
+    let wake = null;
+    const skipNow = () => {
+      skip = true;
+      if (wake) wake();
+    };
+    term.addEventListener('pointerdown', skipNow, { once: true });
+    const sleep = ms => (skip ? Promise.resolve() : new Promise(r => {
+      const t = setTimeout(r, ms);
+      wake = () => { clearTimeout(t); r(); };
+    }));
+    const cursor = createEl('span', 'cursor');
+    const put = node => body.insertBefore(node, historyBox);
+
+    (async () => {
+      await sleep(500);
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        const prev = nodes[i - 1];
+        const isCommand = n.nodeType === Node.TEXT_NODE && prev?.nodeType === Node.ELEMENT_NODE && prev.classList.contains('p');
+        if (isCommand && !skip) {
+          const full = n.textContent;
+          const typed = document.createTextNode('');
+          put(typed);
+          put(cursor);
+          for (const ch of full.replace(/\n$/, '')) {
+            if (skip) break;
+            typed.textContent += ch;
+            await sleep(45 + Math.random() * 45);
+          }
+          typed.textContent = full;
+          cursor.remove();
+          scrollBottom();
+          await sleep(160);
+          continue;
+        }
+        put(n);
+        scrollBottom();
+        if (n.nodeType === Node.ELEMENT_NODE && n.classList.contains('p')) {
+          put(cursor);
+          await sleep(240);
+          cursor.remove();
+        } else if (n.nodeType === Node.ELEMENT_NODE) {
+          await sleep(70);
+        }
+      }
+      cursor.remove();
+      inputRow.hidden = false;
+      term.style.minHeight = '';
+      term.removeEventListener('pointerdown', skipNow);
+      scrollBottom();
+      markIntroPlayed();
+    })();
+  }
+
+  function initPhotoTilt() {
+    const stage = document.querySelector('.hero-photos');
+    if (!stage || reduceMotion || !finePointer) return;
+    const figs = Array.from(stage.querySelectorAll('.ph'));
+    const depth = [1, 1.35, 1.7];
+    let frame = 0;
+    stage.addEventListener('pointermove', event => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const r = stage.getBoundingClientRect();
+        const nx = ((event.clientX - r.left) / r.width - 0.5) * 2;
+        const ny = ((event.clientY - r.top) / r.height - 0.5) * 2;
+        stage.classList.add('is-tilting');
+        figs.forEach((f, i) => {
+          const d = depth[i] || 1;
+          f.style.setProperty('--ry', `${(nx * 7 * d).toFixed(2)}deg`);
+          f.style.setProperty('--rx', `${(-ny * 7 * d).toFixed(2)}deg`);
+          f.style.setProperty('--tx', `${(nx * 5 * d).toFixed(1)}px`);
+          f.style.setProperty('--ty', `${(ny * 5 * d).toFixed(1)}px`);
+        });
+      });
+    });
+    stage.addEventListener('pointerleave', () => {
+      stage.classList.remove('is-tilting');
+      figs.forEach(f => ['--rx', '--ry', '--tx', '--ty'].forEach(k => f.style.removeProperty(k)));
+    });
+  }
+
+  /* --------------------------------------------------------------------------
    * 1. Interactive Hero Terminal
    * ----------------------------------------------------------------------- */
   function initTerminal() {
@@ -73,11 +249,19 @@
     // Remove static trailing cursor if present
     const staticCursor = body.querySelector('.cursor');
     if (staticCursor) {
-      const prev = staticCursor.previousSibling;
+      let prev = staticCursor.previousSibling;
+      if (prev && prev.nodeType === Node.TEXT_NODE && !prev.textContent.trim()) {
+        const gap = prev;
+        prev = prev.previousSibling;
+        gap.remove();
+      }
       if (prev && prev.nodeType === Node.ELEMENT_NODE && prev.classList.contains('p')) {
         prev.remove();
       }
       staticCursor.remove();
+      while (body.lastChild && body.lastChild.nodeType === Node.TEXT_NODE && !body.lastChild.textContent.trim()) {
+        body.lastChild.remove();
+      }
     }
 
     const historyBox = createEl('div', 'term-history');
@@ -309,6 +493,8 @@
       if (window.getSelection()?.toString()) return;
       input.focus();
     });
+
+    bootTerminal({ term, body, historyBox, inputRow, scrollBottom });
   }
 
   /* --------------------------------------------------------------------------
@@ -733,7 +919,10 @@
     });
   }
 
+  initTitleDecode();
   initTerminal();
+  initPhotoTilt();
+  if (!shouldPlayIntro) markIntroPlayed();
   initCmdK();
   initHeatmap();
   initPostFeatures();
