@@ -1,0 +1,22 @@
+{% assign q = include.quiz %}
+{% if q and q.question and q.options %}
+<section class="self-check" data-answer="{{ q.answer | default: 1 }}" aria-label="이해 확인 퀴즈">
+  <div class="self-check-head">
+    <span class="self-check-badge">Self-Check</span>
+    <span class="self-check-sub">이해한 내용을 한 문제로 확인해 보세요</span>
+  </div>
+  <p class="self-check-q">{{ q.question | escape }}</p>
+  <div class="self-check-options" role="group" aria-label="선택지">
+    {% for opt in q.options %}
+    <button class="self-check-opt" type="button" data-index="{{ forloop.index }}">
+      <span class="self-check-num">{{ forloop.index }}</span>
+      <span class="self-check-text">{{ opt | escape }}</span>
+    </button>
+    {% endfor %}
+  </div>
+  <div class="self-check-feedback" aria-live="polite" hidden>
+    <strong class="self-check-verdict"></strong>
+    {% if q.explanation %}<p class="self-check-exp">{{ q.explanation | escape }}</p>{% endif %}
+  </div>
+</section>
+{% endif %}

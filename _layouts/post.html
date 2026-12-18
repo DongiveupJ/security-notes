@@ -10,6 +10,7 @@ layout: default
     <div class="post-meta"><a class="category-tag" href="{{ '/' | relative_url }}#category={{ post_category }}">{{ category.name | default: post_category | escape }}</a><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time><span>{{ site.author }}</span></div>
   </header>
   {{ content }}
+  {% if page.quiz %}{% include self-check.html quiz=page.quiz %}{% endif %}
   {% assign siblings = site.categories[post_category] %}
   <footer class="post-end">
     <nav class="cat-list" aria-labelledby="cat-list-title">

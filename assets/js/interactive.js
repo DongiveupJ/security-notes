@@ -702,9 +702,41 @@
     });
   }
 
+  /* --------------------------------------------------------------------------
+   * 6. Self-Check Quiz
+   * ----------------------------------------------------------------------- */
+  function initSelfCheck() {
+    document.querySelectorAll('.self-check').forEach(box => {
+      const answer = Number(box.dataset.answer);
+      const options = Array.from(box.querySelectorAll('.self-check-opt'));
+      const feedback = box.querySelector('.self-check-feedback');
+      const verdict = box.querySelector('.self-check-verdict');
+      if (!options.length || !feedback || !verdict) return;
+
+      options.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = Number(btn.dataset.index);
+          const isCorrect = chosen === answer;
+
+          options.forEach(b => {
+            b.classList.remove('is-correct', 'is-wrong');
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+
+          btn.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+          feedback.classList.remove('is-ok', 'is-warn');
+          feedback.classList.add(isCorrect ? 'is-ok' : 'is-warn');
+          verdict.textContent = isCorrect ? '정답입니다! 핵심을 정확히 짚으셨어요.' : '아쉽네요! 다른 보기도 다시 확인해 보세요.';
+          feedback.hidden = false;
+        });
+      });
+    });
+  }
+
   initTerminal();
   initCmdK();
   initHeatmap();
   initPostFeatures();
   initLightbox();
+  initSelfCheck();
 })();
