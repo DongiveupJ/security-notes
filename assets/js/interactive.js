@@ -845,16 +845,14 @@
     closeBtn.type = 'button';
     closeBtn.setAttribute('aria-label', '사진 닫기');
     const img = document.createElement('img');
-    const caption = createEl('p', 'lightbox-caption');
 
-    card.append(closeBtn, img, caption);
+    card.append(closeBtn, img);
     backdrop.append(card);
     document.body.append(backdrop);
 
     function open(sourceImg) {
       img.src = sourceImg.currentSrc || sourceImg.src;
       img.alt = sourceImg.alt || '';
-      caption.textContent = sourceImg.alt || '';
       backdrop.hidden = false;
       document.body.style.overflow = 'hidden';
       closeBtn.focus();
